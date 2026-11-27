@@ -983,6 +983,170 @@ const SPECS: ProgramSpec[] = [
 		]
 	},
 
+	{
+		program: {
+			id: 'ae5c0d31-9e47-4b8f-a2c6-0d1e2f3a4b0e',
+			slug: 'preseason-running-intervals',
+			name: 'Pre-season running intervals',
+			discipline: 'conditioning',
+			phase: 'pre_season',
+			target_positions: [],
+			// Four, because the two days target different things and the block is
+			// only honestly described by both: the interval day is `aerobic_power`,
+			// and the speed day is `acceleration` off the 15 m starts, `speed` off
+			// the eight-second sprints and `repeat_sprint` off the sets that close
+			// it.
+			//
+			// What separates `aerobic_power` from `repeat_sprint` here is the
+			// recovery, not the effort. Thirty seconds of walking does not clear a
+			// 30 s effort, so day one ratchets the heart rate across the whole set
+			// and the last rep is run on an oxygen debt. `repeat-sprint-builder`
+			// gives its 40 m efforts 24 s and three minutes between sets precisely
+			// so each one starts fresh — the opposite session, built out of
+			// similar-looking numbers.
+			//
+			// `aerobic_capacity` is gone: nothing in either session is continuous.
+			target_qualities: ['aerobic_power', 'speed', 'acceleration', 'repeat_sprint'],
+			// Not `u11`, where the other footpath block sits. Ten efforts at
+			// time-trial effort off half a minute's walk is a hard session to pace
+			// and a worse one to get wrong, and `running-foundations` is what a
+			// junior is offered instead.
+			min_age_group: 'u15',
+			experience: ['developing', 'experienced'],
+			weeks: 8,
+			sessions_per_week: 2,
+			// Nothing. The only measured distance in the block is 15 m, which a
+			// footpath gives you as readily as an oval; everything else is prescribed
+			// in seconds or against a mark the player sets themselves. So the block is
+			// never hidden for want of gear — which matters more here than the
+			// tidiness of naming `park`, since `park` would gate it on a profile claim
+			// these two sessions do not actually need.
+			equipment_required: [],
+			summary:
+				'Eight weeks of two running sessions a week, both prescribed by effort rather than by a pace on a watch. One interval day keyed off 2 km time-trial effort, and one speed day that opens with accelerations and finishes on repeat sprints over a distance you mark yourself. A footpath is enough for either.'
+		},
+		// Deliberately almost flat, and the narrowest band in the library.
+		//
+		// The modifier does not only scale reps — `scaleBand` scales the heart rate
+		// band by it too, and clamps the result at `HR_PCT_CEILING` (95). A session
+		// prescribed at time-trial effort therefore has nowhere to go: a 0.8 week
+		// reads Z3 Steady while the note still says 'time-trial effort', and
+		// anything from about 1.05 up pins both ends to 95 and prints a single
+		// number instead of a band. Either way the heart rate line stops agreeing
+		// with the prescription beside it, which is worse than a block that does
+		// not progress on paper.
+		//
+		// It does not need to. The prescription is an *effort*, not a pace — five
+		// efforts at 2 km time-trial effort in week 8 cover more ground than the
+		// same five in week 1, because the player is fitter and time-trial effort
+		// is faster than it was. That is the progression, and it is invisible here
+		// on purpose. The two deload weeks are the one thing the modifier is doing,
+		// and at 0.9 they read Z4 rather than Z5 — honestly lighter, and still
+		// recognisably the same session.
+		weeks: [
+			{ focus: 'Find the effort', intensity_modifier: 0.95 },
+			{ focus: 'Settle in', intensity_modifier: 1 },
+			{ focus: 'Hold the effort', intensity_modifier: 1 },
+			{ focus: 'Deload', intensity_modifier: 0.9, is_deload: true },
+			{ focus: 'Hold the effort', intensity_modifier: 1 },
+			{ focus: 'Hold the effort', intensity_modifier: 1 },
+			{ focus: 'Hold the effort', intensity_modifier: 1 },
+			{ focus: 'Freshen up', intensity_modifier: 0.9, is_deload: true }
+		],
+		sessions: [
+			{
+				// A sort key within the week, not a weekday — `planWeek` places the
+				// session on an available day itself. Session one of one, so 1.
+				day_index: 1,
+				name: 'Intervals',
+				type: 'running',
+				// Main work only, for the nominal week: 14 min of long efforts with
+				// their recovery, 5 min between the blocks, then 10 min of short
+				// efforts with theirs. `expand` adds the routines' 12 and 8 on top.
+				duration_minutes: 29,
+				items: [
+					{
+						reps_count: 5,
+						work_seconds: 120,
+						recovery_seconds: 60,
+						// Held for two minutes, so the heart rate finishes near maximum
+						// even though the pace is under time-trial pace. The band is
+						// where it ends up, not where it starts — the first rep reads
+						// lower, and that is the rep doing its job properly.
+						hr: [88, 94],
+						notes: 'Long efforts — a shade slower than 2 km pace, walk one minute between'
+					},
+					{
+						reps_count: 10,
+						work_seconds: 30,
+						recovery_seconds: 30,
+						// 95 rather than the 96 the effort would really produce:
+						// `HR_PCT_CEILING` clamps the band at 95, so a 96 here would
+						// never reach the screen and the spec would claim something the
+						// app does not show.
+						hr: [90, 95],
+						// The five minutes between the blocks lives here rather than as
+						// `rest_seconds` above. `describePrescription` renders
+						// `rest_seconds` as "between sets", which is true of a set of
+						// reps and false of the gap between two different efforts — and
+						// a rest item of its own would be a line to tick for standing
+						// still.
+						notes:
+							'Short efforts at 2 km time-trial effort, 30 s walk between — start five minutes after the long efforts'
+					}
+				]
+			},
+			{
+				day_index: 2,
+				name: 'Speed and repeat sprint',
+				type: 'running',
+				// Main work only: 4 min of accelerations, 3 min rest, 8 min of
+				// maximal sprints, 3 min rest, then 11 min of repeat sprints
+				// including the 3 min between the two sets.
+				duration_minutes: 29,
+				items: [
+					{
+						reps_count: 4,
+						distance_m: 15,
+						recovery_seconds: 60,
+						// Low on purpose, and the same reasoning the plyometric blocks
+						// carry: fifteen metres from a standing start is neural work,
+						// and a heart rate that climbs through it means the walk back
+						// is being cut short. The band is what the set should sit at,
+						// not something to chase — and left off entirely the default
+						// interval band would claim 80–90% for a 15 m sprint.
+						hr: [70, 80],
+						notes: 'Accelerations — 15 m flat out from a standstill, walk back between'
+					},
+					{
+						reps_count: 5,
+						work_seconds: 8,
+						recovery_seconds: 90,
+						hr: [75, 85],
+						notes:
+							'Maximal sprints — eight seconds flat out, three minutes after the accelerations. Mark where you finish: the next block is run over that distance'
+					},
+					{
+						// `sets` is the one thing no modifier touches, so two sets stay
+						// two in every week — the week moves the reps inside them.
+						sets: 2,
+						reps_count: 6,
+						work_seconds: 10,
+						recovery_seconds: 30,
+						rest_seconds: 180,
+						// The only block here prescribed as conditioning rather than as
+						// speed. Thirty seconds does not clear a ten-second sprint, so
+						// the set is run on a rising heart rate and the last rep is the
+						// one the session is actually for.
+						hr: [88, 95],
+						notes:
+							'Repeat sprints over your marked distance — each one under ten seconds, 30 s walk between. Three minutes after the maximal sprints'
+					}
+				]
+			}
+		]
+	},
+
 	// ------------------------------------------------------------- plyometrics
 	//
 	// Jumping is its own discipline rather than a day inside a strength block,
