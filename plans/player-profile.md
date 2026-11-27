@@ -522,9 +522,13 @@ overridden by the UI:
 | Masters   | Full programs, everything scaled to 85%. Shorter blocks lead; nothing is withheld.                                    |
 
 **The U17 row has one carve-out, and it is the player's to take.** A sixteen
-year old may opt in to the three senior blocks the row withholds —
-`preseason-max-strength`, `in-season-strength-maintenance` and
-`plyo-preseason-power`, the ones carrying `%1RM`, power cleans and depth jumps.
+year old may opt in to the four senior blocks the row withholds —
+`preseason-max-strength`, `in-season-strength-maintenance`,
+`plyo-preseason-power` and `preseason-gym-strength`, the ones carrying `%1RM`,
+power cleans and depth jumps. `preseason-gym-strength` is gated on the `%1RM`
+alone, and is the only one of the four with no U17 variant standing behind it:
+a U17 who declines is offered `u17-preseason-strength`, which is a different
+block rather than this one with the percentages rubbed out.
 It is bounded two ways and both are required: a real age of
 `SENIOR_OPT_IN_MIN_AGE_YEARS` (16) computed from `date_of_birth`, and an
 acknowledgement naming what changes.
