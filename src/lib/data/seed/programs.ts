@@ -598,6 +598,183 @@ const SPECS: ProgramSpec[] = [
 		]
 	},
 
+	{
+		program: {
+			id: 'ad5c0d31-9e47-4b8f-a2c6-0d1e2f3a4b0d',
+			slug: 'preseason-gym-strength',
+			name: 'Pre-season gym strength',
+			discipline: 'strength',
+			phase: 'pre_season',
+			target_positions: [],
+			// `robustness` rather than `power` is what separates this from
+			// `preseason-max-strength` in the ranking, and it is an honest
+			// description of the difference: no olympic lifting and no jumps, with
+			// single-leg work, loaded rotation and anti-rotation in their place.
+			target_qualities: ['max_strength', 'robustness'],
+			min_age_group: 'senior',
+			experience: ['developing', 'experienced'],
+			weeks: 8,
+			sessions_per_week: 3,
+			// `full_gym` alone, though the block uses bands for the face pulls and
+			// the Pallof press: `EQUIPMENT_IMPLIES` in `domain/equipment.ts` already
+			// has a full gym containing bands, so naming both would be noise rather
+			// than a stricter filter.
+			equipment_required: ['full_gym'],
+			summary:
+				'Eight weeks of gym work across an upper day, a lower day and a full-body day, built around the barbell with landmine and cable work either side of it. Bench and box squat are prescribed on percentage; everything else goes by effort.'
+		},
+		// Narrow, for the reason set out on `preseason-max-strength`: the sessions
+		// carry the nominal prescription, so a 1.15 peak would put six bench reps
+		// at 86% and the player would be chasing a number nobody hits for six.
+		weeks: [
+			{ focus: 'Build the base', intensity_modifier: 0.88 },
+			{ focus: 'Build the base', intensity_modifier: 0.94 },
+			{ focus: 'Build the base', intensity_modifier: 1 },
+			{ focus: 'Deload', intensity_modifier: 0.8, is_deload: true },
+			{ focus: 'Add load', intensity_modifier: 1.03 },
+			{ focus: 'Add load', intensity_modifier: 1.06 },
+			{ focus: 'Top sets', intensity_modifier: 1.08 },
+			{ focus: 'Freshen up', intensity_modifier: 0.85, is_deload: true }
+		],
+		sessions: [
+			{
+				day_index: 1,
+				name: 'Upper body',
+				type: 'strength',
+				duration_minutes: 50,
+				items: [
+					{
+						exercise_slug: 'barbell-bench-press',
+						sets: 4,
+						reps: '6',
+						load_pct_1rm: 75,
+						rest_seconds: 180
+					},
+					{ exercise_slug: 'pull-up', sets: 3, reps: '6', rpe: 8, rest_seconds: 120 },
+					{ exercise_slug: 'seated-cable-row', sets: 4, reps: '8', rpe: 7, rest_seconds: 90 },
+					{
+						exercise_slug: 'kneeling-landmine-press',
+						sets: 3,
+						reps: '8 each arm',
+						rpe: 7,
+						rest_seconds: 90
+					},
+					{ exercise_slug: 'face-pull', sets: 3, reps: '12', rpe: 7, rest_seconds: 60 },
+					{ exercise_slug: 'bayesian-curl', sets: 2, reps: '8', rpe: 8, rest_seconds: 60 },
+					{
+						exercise_slug: 'overhead-triceps-extension',
+						sets: 2,
+						reps: '8',
+						rpe: 8,
+						rest_seconds: 60
+					},
+					{
+						exercise_slug: 'cross-body-curl',
+						sets: 2,
+						reps: '10 each arm',
+						rpe: 8,
+						rest_seconds: 45
+					}
+				]
+			},
+			{
+				day_index: 2,
+				name: 'Lower body',
+				type: 'strength',
+				duration_minutes: 50,
+				items: [
+					{ exercise_slug: 'box-squat', sets: 4, reps: '6', load_pct_1rm: 75, rest_seconds: 180 },
+					{
+						exercise_slug: 'bulgarian-split-squat',
+						sets: 3,
+						reps: '10 each leg',
+						rpe: 7,
+						rest_seconds: 90
+					},
+					{
+						exercise_slug: 'single-leg-landmine-rdl',
+						sets: 3,
+						reps: '10 each leg',
+						rpe: 7,
+						rest_seconds: 90
+					},
+					// The holds carry no RPE, so the week's modifier does not reach
+					// them — a groin and a hamstring want the same dose in a deload
+					// week as in a peak one. Same treatment as every other block here.
+					{
+						exercise_slug: 'copenhagen-adductor',
+						sets: 3,
+						reps: '30 s each side',
+						rest_seconds: 45
+					},
+					{ exercise_slug: 'nordic-curl-assisted', sets: 2, reps: '8', rest_seconds: 90 },
+					{ exercise_slug: 'calf-raise', sets: 3, reps: '15', rpe: 7, rest_seconds: 60 },
+					{
+						exercise_slug: 'landmine-rotation',
+						sets: 3,
+						reps: '8 each side',
+						rpe: 7,
+						rest_seconds: 60
+					},
+					{
+						exercise_slug: 'pallof-press',
+						sets: 3,
+						reps: '10 each side',
+						rpe: 7,
+						rest_seconds: 45
+					}
+				]
+			},
+			{
+				day_index: 3,
+				name: 'Full body',
+				type: 'strength',
+				// Named rather than inferred. `routineFocus` counts pushes and pulls
+				// against leg work and would read this day as upper — four upper
+				// movements to two — then send the player into landmine front squats
+				// at 4 × 6 off arm circles and open books. The same reasoning the
+				// tie-break already encodes: the hamstring is the injury a skipped
+				// warm-up costs a footballer, not the shoulder.
+				warm_up: 'warm-up-gym-lower',
+				duration_minutes: 55,
+				items: [
+					{
+						exercise_slug: 'barbell-bench-press',
+						sets: 4,
+						reps: '6',
+						load_pct_1rm: 75,
+						rest_seconds: 180
+					},
+					{
+						exercise_slug: 'landmine-front-squat',
+						sets: 4,
+						reps: '6',
+						rpe: 7,
+						rest_seconds: 150
+					},
+					{ exercise_slug: 'landmine-thruster', sets: 3, reps: '8', rpe: 7, rest_seconds: 120 },
+					{
+						exercise_slug: 'landmine-rotation',
+						sets: 3,
+						reps: '6 each side',
+						rpe: 7,
+						rest_seconds: 60
+					},
+					{
+						exercise_slug: 'cable-woodchop',
+						sets: 3,
+						reps: '8 each side',
+						rpe: 7,
+						rest_seconds: 60
+					},
+					{ exercise_slug: 'seated-cable-row', sets: 3, reps: '6', rpe: 8, rest_seconds: 120 },
+					{ exercise_slug: 'dip', sets: 2, reps: '6', rpe: 8, rest_seconds: 90 },
+					{ exercise_slug: 'pull-up', sets: 3, reps: '8', rpe: 8, rest_seconds: 120 }
+				]
+			}
+		]
+	},
+
 	// ------------------------------------------------------------ conditioning
 	{
 		program: {

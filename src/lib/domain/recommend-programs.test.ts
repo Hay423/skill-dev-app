@@ -151,11 +151,12 @@ describe('junior strength gate', () => {
 });
 
 describe('the senior opt-in at U17', () => {
-	/** The three the age gate withholds from U17, and the reason each one exists. */
+	/** The four the age gate withholds from U17, and the reason each one exists. */
 	const SENIOR_ONLY = [
 		'preseason-max-strength',
 		'in-season-strength-maintenance',
-		'plyo-preseason-power'
+		'plyo-preseason-power',
+		'preseason-gym-strength'
 	];
 
 	/** Sixteen on the context date, with the gear the senior blocks ask for. */
@@ -172,7 +173,7 @@ describe('the senior opt-in at U17', () => {
 		return result.recommended.map((r) => r.program.slug);
 	}
 
-	it('withholds all three from a U17 who has not opted in', () => {
+	it('withholds all four from a U17 who has not opted in', () => {
 		const result = recommendPrograms(SEED_PROGRAMS, u17());
 		for (const slug of SENIOR_ONLY) {
 			expect(slugs(result)).not.toContain(slug);
@@ -181,7 +182,7 @@ describe('the senior opt-in at U17', () => {
 		}
 	});
 
-	it('opens all three to a U17 who has', () => {
+	it('opens all four to a U17 who has', () => {
 		const result = recommendPrograms(SEED_PROGRAMS, u17({ senior_programs_opt_in: 1 }));
 		for (const slug of SENIOR_ONLY) {
 			expect(slugs(result)).toContain(slug);

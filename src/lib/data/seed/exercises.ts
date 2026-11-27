@@ -604,6 +604,325 @@ export const SEED_EXERCISES: Exercise[] = [
 		progression_slug: null
 	},
 
+	// --- Gym-floor work: landmine, cable and isolation movements authored for
+	// `preseason-gym-strength`. The upper/lower/full-body split that block runs
+	// needs a wider accessory library than the barbell blocks do.
+	//
+	// The movement-pattern taxonomy has no slot for isolation work, so the curls
+	// and the triceps work file under `pull` and `push`. That makes them nominal
+	// substitution candidates for a row or a press — `tailorSession` swaps within
+	// a movement pattern and protects only a session's opening lift — which is
+	// why each of them carries `primary_qualities: ['robustness']` rather than
+	// `max_strength`. The fit score that follows cannot clear the 0.15
+	// substitution margin against a compound, so a curl is never offered in
+	// place of a row. `calf-raise` is the same compromise one pattern over. ---
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d4a',
+		slug: 'pull-up',
+		name: 'Pull-up',
+		movement_pattern: 'pull',
+		primary_qualities: ['max_strength'],
+		equipment_required: [],
+		min_age_group: 'u17',
+		contraindicated_regions: ['shoulder'],
+		coaching_points: [
+			'Palms facing away, hands a little outside the shoulders',
+			'Pull the elbows down to the ribs rather than hauling with the arms',
+			'Chin clears the bar, then lower under control the whole way',
+			'Harder than a chin-up at the same bodyweight — drop the reps, not the range'
+		],
+		accessory_dose: { sets: 3, reps: '6', rest_seconds: 90 },
+		regression_slug: 'inverted-row',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d4b',
+		slug: 'seated-cable-row',
+		name: 'Seated cable row',
+		movement_pattern: 'pull',
+		primary_qualities: ['max_strength', 'robustness'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['back', 'shoulder'],
+		coaching_points: [
+			'Chest tall, a small forward lean from the hips — never a rounded back',
+			'Row to the bottom of the ribs and hold for a beat',
+			'Let the shoulder blades travel forward again on the way out',
+			'The row to pick on a day that has already benched heavy'
+		],
+		regression_slug: 'db-row',
+		progression_slug: 'barbell-row'
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d4c',
+		slug: 'kneeling-landmine-press',
+		name: 'Kneeling landmine press',
+		movement_pattern: 'push',
+		primary_qualities: ['max_strength', 'robustness'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['shoulder'],
+		coaching_points: [
+			'Half-kneeling, inside knee down, hips square to the bar',
+			'Press up and slightly forward, along the angle the bar travels',
+			'Ribs down, and the glute on the kneeling side stays switched on',
+			'Kneeling takes the legs out of it, so the shoulder does the work'
+		],
+		regression_slug: 'db-overhead-press',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d4d',
+		slug: 'face-pull',
+		name: 'Face pull',
+		movement_pattern: 'pull',
+		primary_qualities: ['robustness'],
+		equipment_required: ['bands'],
+		min_age_group: 'u13',
+		contraindicated_regions: ['shoulder'],
+		coaching_points: [
+			'Set the anchor at head height and pull towards the eyebrows',
+			'Elbows high and wide, hands finishing beside the ears',
+			'Light and controlled — this is shoulder insurance, not a lift',
+			'The cheapest thing you can do for a shoulder that spoils and marks all winter'
+		],
+		accessory_dose: { sets: 2, reps: '15', rest_seconds: 45 },
+		regression_slug: 'band-pull-apart',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d4e',
+		slug: 'bayesian-curl',
+		name: 'Bayesian curl',
+		movement_pattern: 'pull',
+		primary_qualities: ['robustness'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['shoulder'],
+		coaching_points: [
+			'Stand a step in front of a low cable, arm back behind the body',
+			'Keep the upper arm still and curl out of the stretched position',
+			'Lower slowly — the stretch under load is the whole point of it',
+			'Light weight: the position is long before the load is heavy'
+		],
+		regression_slug: null,
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d4f',
+		slug: 'overhead-triceps-extension',
+		name: 'Overhead triceps extension',
+		movement_pattern: 'push',
+		primary_qualities: ['robustness'],
+		equipment_required: ['home_weights'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['shoulder'],
+		coaching_points: [
+			'Elbows pointing forward and staying there, close to the head',
+			'Lower behind the head as far as the shoulder allows, then lock out',
+			'Ribs down — do not arch the back to find the range'
+		],
+		regression_slug: 'push-up',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d50',
+		slug: 'cross-body-curl',
+		name: 'Cross-body curl',
+		movement_pattern: 'pull',
+		primary_qualities: ['robustness'],
+		equipment_required: ['home_weights'],
+		min_age_group: 'u17',
+		contraindicated_regions: [],
+		coaching_points: [
+			'Curl the dumbbell across towards the opposite shoulder',
+			'Palm stays facing in the whole way — no turn at the top',
+			'Elbow pinned to the side, one arm at a time'
+		],
+		regression_slug: null,
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d51',
+		slug: 'box-squat',
+		name: 'Box squat',
+		movement_pattern: 'squat',
+		primary_qualities: ['max_strength', 'power'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'senior',
+		contraindicated_regions: ['knee', 'back', 'hip'],
+		coaching_points: [
+			'Box set so the crease of the hip finishes level with the knee',
+			'Sit back and touch it — never drop onto it or bounce off it',
+			'Pause, stay braced, then drive the whole foot through the floor',
+			'The box fixes the depth, so every rep in the block is the same rep'
+		],
+		regression_slug: 'goblet-squat',
+		progression_slug: 'back-squat'
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d52',
+		slug: 'bulgarian-split-squat',
+		name: 'Bulgarian split squat',
+		movement_pattern: 'lunge',
+		primary_qualities: ['max_strength', 'robustness'],
+		equipment_required: ['home_weights'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['knee', 'hip', 'quad'],
+		coaching_points: [
+			'Back foot on a bench about knee height, front foot far enough forward to stay flat',
+			'Drop straight down, front shin close to vertical',
+			'Finish every rep on one leg before changing sides',
+			'Brutal, and worth it — one leg at a time is how football is played'
+		],
+		regression_slug: 'split-squat',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d53',
+		slug: 'single-leg-landmine-rdl',
+		name: 'Single-leg landmine Romanian deadlift',
+		movement_pattern: 'hinge',
+		primary_qualities: ['robustness', 'max_strength'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['hamstring', 'back'],
+		coaching_points: [
+			'Hold the bar in the hand opposite the standing leg',
+			'Hinge at the hip with a long back, free leg driving straight behind',
+			'Hips stay level — do not let the free side open up to the ceiling',
+			'Stop where the hamstring stretches, not where the back rounds'
+		],
+		regression_slug: 'db-romanian-deadlift',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d54',
+		slug: 'calf-raise',
+		name: 'Calf raise',
+		movement_pattern: 'squat',
+		primary_qualities: ['robustness'],
+		equipment_required: [],
+		min_age_group: 'u11',
+		contraindicated_regions: ['ankle'],
+		coaching_points: [
+			'Up onto the toes slowly, pause at the top, lower all the way down',
+			'Let the heel drop below the step to get the whole range',
+			'Calves take every stride and every leap — train them like it'
+		],
+		accessory_dose: { sets: 3, reps: '15', rest_seconds: 60 },
+		regression_slug: null,
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d55',
+		slug: 'landmine-rotation',
+		name: 'Landmine rotation',
+		movement_pattern: 'core',
+		primary_qualities: ['robustness', 'power'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['back'],
+		coaching_points: [
+			'Hands together on the end of the bar, arms almost straight',
+			'Turn from the hips and let the back foot pivot with them',
+			'The trunk transmits the turn, it does not generate it',
+			'The handball and the snap, loaded'
+		],
+		regression_slug: 'side-plank',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d56',
+		slug: 'pallof-press',
+		name: 'Pallof press',
+		movement_pattern: 'core',
+		primary_qualities: ['robustness'],
+		equipment_required: ['bands'],
+		min_age_group: 'u13',
+		contraindicated_regions: ['back'],
+		coaching_points: [
+			'Stand side-on to the anchor, hands at the chest',
+			'Press straight out and refuse the pull that turns you — nothing else moves',
+			'Hardest at full reach, so slow down out there',
+			'Holding your line in a tackle, trained standing still'
+		],
+		regression_slug: 'dead-bug',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d57',
+		slug: 'landmine-front-squat',
+		name: 'Landmine front squat',
+		movement_pattern: 'squat',
+		primary_qualities: ['max_strength'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['knee', 'back', 'hip'],
+		coaching_points: [
+			'Bar end held at the chest in both hands, elbows tucked in',
+			'The arc of the bar keeps you upright, so sit straight down between the hips',
+			'Chest tall the whole way — let the bar pull you forward and it becomes a hinge',
+			'A front squat for anybody whose wrists or shoulders will not take a barbell rack position'
+		],
+		regression_slug: 'goblet-squat',
+		progression_slug: 'back-squat'
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d58',
+		slug: 'landmine-thruster',
+		name: 'Landmine thruster',
+		movement_pattern: 'squat',
+		primary_qualities: ['power', 'max_strength'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['shoulder', 'knee', 'back'],
+		coaching_points: [
+			'Front squat down, then drive up and press in one movement',
+			'The legs throw it and the arms only finish it',
+			'One continuous rep — do not squat, stand, then press',
+			'End the set the moment the press stops being driven by the legs'
+		],
+		regression_slug: 'goblet-squat',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d59',
+		slug: 'cable-woodchop',
+		name: 'Cable woodchop',
+		movement_pattern: 'core',
+		primary_qualities: ['robustness', 'power'],
+		equipment_required: ['full_gym'],
+		min_age_group: 'u17',
+		contraindicated_regions: ['back'],
+		coaching_points: [
+			'High anchor, pull down and across to the opposite hip',
+			'Arms stay long — the turn comes from the hips and the trunk',
+			'Control it back up rather than letting the stack drag you round'
+		],
+		regression_slug: 'dead-bug',
+		progression_slug: null
+	},
+	{
+		id: '2d7e5b14-8c3a-4d62-9e05-1f2a3b4c5d5a',
+		slug: 'dip',
+		name: 'Dip',
+		movement_pattern: 'push',
+		primary_qualities: ['max_strength'],
+		equipment_required: [],
+		min_age_group: 'u17',
+		contraindicated_regions: ['shoulder'],
+		coaching_points: [
+			'Lean forward slightly, elbows tracking back rather than flaring wide',
+			'Lower until the upper arm is about level with the floor, and no further',
+			'Shoulders stay down away from the ears at the bottom',
+			'Stop short of the range that aches afterwards — the bottom is where shoulders get hurt'
+		],
+		accessory_dose: { sets: 2, reps: '8', rest_seconds: 90 },
+		regression_slug: 'push-up',
+		progression_slug: null
+	},
+
 	// --- Reactive plyometrics. Bodyweight, but the most demanding work here:
 	// every one of these is prescribed by quality and stops when the landings
 	// get loud. See the plyometric blocks in `programs.ts`. ---

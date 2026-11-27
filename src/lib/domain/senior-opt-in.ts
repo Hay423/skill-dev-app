@@ -4,12 +4,20 @@ import { ageInYears } from '$lib/util/time';
 /**
  * When a U17 may train the senior programs.
  *
- * The age gate withholds three blocks from U17 — `preseason-max-strength`,
- * `in-season-strength-maintenance` and `plyo-preseason-power` — because they
- * are the ones prescribing load as `%1RM`, programming power cleans, and
- * programming depth jumps. The U17 variants exist precisely to do that work
- * without any of the three. "Duty of care" in plans/player-profile.md sets out
- * the reasoning, and this module is the one carve-out from it.
+ * The age gate withholds four blocks from U17 — `preseason-max-strength`,
+ * `in-season-strength-maintenance`, `plyo-preseason-power` and
+ * `preseason-gym-strength` — because they are the ones prescribing load as
+ * `%1RM`, programming power cleans, and programming depth jumps. The U17
+ * variants exist precisely to do that work without any of the three. "Duty of
+ * care" in plans/player-profile.md sets out the reasoning, and this module is
+ * the one carve-out from it.
+ *
+ * `preseason-gym-strength` has no power clean and no depth jump in it, and is
+ * gated on the `%1RM` alone: bench and box squat are both prescribed on
+ * percentage, which implies a tested maximum. It has no U17 variant, so a U17
+ * who does not opt in is not offered a lesser version of it — they are offered
+ * `u17-preseason-strength`, which is a different block rather than this one
+ * with the numbers rubbed out.
  *
  * ## Why an opt-in rather than a wider band
  *
